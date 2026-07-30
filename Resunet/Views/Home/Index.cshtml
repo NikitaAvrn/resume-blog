@@ -1,0 +1,60 @@
+﻿@model IEnumerable<Resunet.DAL.Models.ProfileModel>
+@{
+    ViewData["Title"] = "Домашняя страница";
+}
+
+<div class="container my-5">
+    @*<h3 class="display-4 text-center mb-5 fw-bold text-primary">Последние резюме</h3>*@
+
+    <!-- Адаптивная сетка карточек: 1 колонка на мобильных, 2 на планшетах, 3-4 на десктопах -->
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+        @foreach (var resume in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm hover-shadow transition">
+                    <!-- Изображение профиля с заглушкой, если фото отсутствует -->
+                    @*<img src="@(string.IsNullOrEmpty(resume.ProfileImage) ? "/images/default-avatar.png" : resume.ProfileImage)"
+        class="card-img-top w-100 object-fit-cover"
+        alt="Фото @resume.LastName @resume.FirstName"
+        style="height: 250px; object-position: center top;">*@
+                    @*<img src="@(string.IsNullOrEmpty(resume.ProfileImage) ? "/images/default-avatar.png" : resume.ProfileImage)"
+        class="card-img-top w-100 object-fit-contain bg-light"
+        alt="Фото @resume.LastName"
+        style="height: 250px;">*@
+                    @*<img src="@(string.IsNullOrEmpty(resume.ProfileImage) ? "/images/default-avatar.png" : resume.ProfileImage)"
+        class="card-img-top w-100"
+        alt="Фото @resume.LastName @resume.FirstName"
+        style="height: 250px; object-fit: cover; object-position: center top;">*@
+                    <div class="d-flex justify-content-center pt-4">
+                        <div class="rounded-circle overflow-hidden shadow-sm" style="width: 150px; height: 150px;">
+                            <img src="@(string.IsNullOrEmpty(resume.ProfileImage) ? "/images/default-avatar.png" : resume.ProfileImage)"
+                                 alt="Фото @resume.LastName @resume.FirstName"
+                                 style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                    </div>
+                    <div class="card-body d-flex flex-column text-center">
+                        <h5 class="card-title fw-semibold text-dark mb-1">
+                            @resume.LastName @resume.FirstName
+                        </h5>
+                        <p class="card-text text-muted small mb-3">
+                            @resume.ProfileName
+                        </p>
+
+                        <!-- Кнопка действия, прижатая к низу карточки -->
+                        <div class="mt-auto">
+                            <a href="/resume/@resume.ProfileId" class="btn btn-outline-primary btn-sm w-100 stretched-link">
+                                Посмотреть профиль
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+ 
+    <div class="text-center mt-5 pt-4 border-top">
+        <p class="text-muted">
+            Платформа для обмена опытом. Добавьте свое резюме, делитесь скиллами, а скоро — читайте полезные статьи в нашем будущем блоге.
+        </p>
+    </div>
+</div>

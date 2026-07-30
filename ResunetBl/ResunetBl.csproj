@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net7.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="Auth\" />
+    <None Remove="Exception\" />
+    <None Remove="General\" />
+    <None Remove="Profile\" />
+    <None Remove="Resume\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Auth\" />
+    <Folder Include="Exception\" />
+    <Folder Include="General\" />
+    <Folder Include="Profile\" />
+    <Folder Include="Resume\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ResunetDal\ResunetDal.csproj" />
+  </ItemGroup>
+</Project>

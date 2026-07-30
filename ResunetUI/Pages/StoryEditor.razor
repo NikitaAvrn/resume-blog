@@ -1,0 +1,37 @@
+@page "/fetchstory"
+@inject HttpClient Http
+
+<PageTitle>Моя статья</PageTitle>
+
+@if (post == null)
+{
+    <p><em>Идет загрузка...</em></p>
+}
+else
+{
+
+}
+
+@code
+{
+    private PostData? post = null;
+
+    public class ContentItem
+    {
+        public enum ContentItemTypeEnum { Text, Image, Title }
+        public int? PostContentId { get; set; }
+        public int ContentItemType { get; set; }
+        public string? Value { get; set; } = "";
+    }
+
+    public class PostData
+    {
+        public enum PostStatusEnum { Private, Public, Archive }
+        public int? PostId { get; set; }
+        public string Title { get; set; } = "";
+        public string Intro { get; set; } = "";
+        public PostStatusEnum Status { get; set; }
+        public DateTime Created { get; set; }
+        public List<ContentItem> ContentItems { get; set; } = new List<ContentItem>();
+    }
+}

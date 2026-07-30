@@ -1,0 +1,42 @@
+﻿@model LoginViewModel
+
+@{
+    ViewData["Title"] = "Авторизация";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5 col-lg-4">
+        <div class="card shadow-sm mt-5">
+            <div class="card-body p-4">
+                <h5 class="card-title text-center mb-4">Авторизация</h5>
+
+                <form action="/login" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <!-- Поле Email -->
+                    <div class="mb-3">
+                        <label for="Email" class="form-label">Email</label>
+                        <input type="email" id="Email" name="Email" value="@Model.Email" class="form-control" />
+                        <div class="text-danger small mt-1">@Html.ValidationMessageFor(m => m.Email)</div>
+                    </div>
+
+                    <!-- Поле Пароль -->
+                    <div class="mb-3">
+                        <label for="Password" class="form-label">Пароль</label>
+                        <input type="password" id="Password" name="Password" class="form-control" />
+                        <div class="text-danger small mt-1">@Html.ValidationMessageFor(m => m.Password)</div>
+                    </div>
+
+                    <!-- Чекбокс Запомни меня -->
+                    <div class="mb-4 form-check">
+                        <input type="checkbox" id="RememberMe" name="RememberMe" value="true" class="form-check-input" />
+                        <label for="RememberMe" class="form-check-label small text-muted">Запомни меня</label>
+                    </div>
+
+                    <!-- Кнопка отправки -->
+                    <button type="submit" class="btn btn-primary w-100">Авторизоваться</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,110 @@
+﻿@model ProfileViewModel
+
+@{
+    ViewData["Title"] = "Профиль";
+}
+
+<div class="row g-4">
+    <!-- Левая колонка: Данные профиля -->
+    <div class="col-md-8">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body p-4">
+                <h5 class="card-title mb-4">Редактировать профиль</h5>
+
+                <form action="/profile" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="ProfileId" value="@Model.ProfileId" />
+
+                    <div class="mb-3">
+                        <label for="ProfileStatus"
+                               class="form-label">@Resunet.Service.Localization.Languages["ru"].GetLabel("LabelProfileStatus")</label>
+                        <select id="ProfileStatus" name="ProfileStatus" class="form-control">
+                            @foreach (int psv in Enum.GetValues(typeof(Resunet.DAL.Models.ProfileStatusEnum)))
+                            {
+                                bool isSelected = false;
+                                if ((int)Model.ProfileStatus == psv)
+                                    isSelected = true;
+                                <option value="@psv" selected="@isSelected">
+                                    @Resunet.Service.Localization.Languages["ru"].GetLabel("ProfileStatusEnum" +
+                                Enum.GetName(typeof(Resunet.DAL.Models.ProfileStatusEnum), psv))
+                                </option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="ProfileName" class="form-label">Профиль</label>
+                        <input type="text" id="ProfileName" name="ProfileName" value="@Model.ProfileName"
+                               class="form-control" />
+                        <div class="text-danger small mt-1">@Html.ValidationMessageFor(m => m.ProfileName)</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="FirstName" class="form-label">Имя</label>
+                        <input type="text" id="FirstName" name="FirstName" value="@Model.FirstName"
+                               class="form-control" />
+                        <div class="text-danger small mt-1">@Html.ValidationMessageFor(m => m.FirstName)</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="LastName" class="form-label">Фамилия</label>
+                        <input type="text" id="LastName" name="LastName" value="@Model.LastName" class="form-control" />
+                        <div class="text-danger small mt-1">@Html.ValidationMessageFor(m => m.LastName)</div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary px-4">Сохранить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Правая колонка: Загрузка изображения -->
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body p-4">
+                <h5 class="card-title mb-4">Фото профиля</h5>
+
+                <form action="/profile/upload-image" method="post" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="ProfileId" value="@Model.ProfileId" />
+
+                    @if (!String.IsNullOrEmpty(Model.ProfileImage))
+                    {
+                        <!-- Блок с превью изображения -->
+                        <div class="text-center mb-4">
+                            <img src="@Model.ProfileImage" alt="Аватар" class="rounded-circle img-thumbnail"
+                                 style="width: 220px; height: 220px; object-fit: cover;" />
+                        </div>
+                    }
+
+                    <div class="mb-4">
+                        <label for="formFile" class="form-label small text-muted">Выберите новый файл</label>
+                        <input type="file" id="formFile" name="file" accept="image/png, image/jpeg"
+                               class="form-control" />
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Загрузить фото</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Новая строка ниже: Карточка со скилами -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <!-- Шапка карточки с кнопкой добавления -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="card-title mb-0">Навыки и технологии</h5>
+                </div>
+
+                <component type="typeof(ResunetUI.Pages.ProfileSkillEditor)" render-mode="WebAssembly" />
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="_framework/blazor.webassembly.js"></script>

@@ -1,0 +1,85 @@
+﻿@model Resunet.DAL.Models.ProfileModel
+
+<div class="container my-5">
+    <!-- Кнопка возврата к списку через обычный href -->
+    <div class="mb-4">
+        <a href="/" class="btn btn-link text-decoration-none text-muted ps-0">
+            &larr; Вернуться к списку резюме
+        </a>
+    </div>
+
+    <div class="row g-4">
+        <!-- ЛЕВАЯ КОЛОНКА: Фото и контакты -->
+        <div class="col-lg-4 col-md-5">
+            <div class="card shadow-sm border-0 bg-light p-4 text-center">
+                <!-- Круглое фото с защитой от растягивания -->
+                <div class="d-flex justify-content-center mb-4">
+                    <div class="rounded-circle overflow-hidden shadow-sm border border-4 border-white" style="width: 200px; height: 200px;">
+                        <img src="@(string.IsNullOrEmpty(Model.ProfileImage) ? "/images/default-avatar.png" : Model.ProfileImage)"
+                             alt="Фото @Model.LastName @Model.FirstName"
+                             style="width: 100%; height: 100%; object-fit: cover; object-position: center top;">
+                    </div>
+                </div>
+
+                <h2 class="h3 fw-bold text-dark mb-1">@Model.LastName @Model.FirstName</h2>
+                <p class="text-primary fw-medium mb-3">@Model.ProfileName</p>
+                <hr class="w-100 my-3 text-muted">
+
+                <!-- Блок контактов -->
+                <div class="text-start w-100">
+                    <h6 class="text-uppercase text-muted fw-bold small mb-3">Контакты</h6>
+
+                    <div class="mb-2 d-flex align-items-center">
+                        <span class="text-muted me-2">📧</span>
+                        <a href="mailto:example@email.com" class="text-decoration-none text-dark">example@email.com</a>
+                    </div>
+                    @*
+                    Здесь вы сможете выводить реальные контакты, когда расширите модель:
+                    <div class="mb-2 d-flex align-items-center">
+                        <span class="text-muted me-2">📱</span>
+                        <span>@Model.PhoneNumber</span>
+                    </div>
+                    *@
+                </div>
+            </div>
+        </div>
+
+        <!-- ПРАВАЯ КОЛОНКА: Подробная информация -->
+        <div class="col-lg-8 col-md-7">
+            <div class="card shadow-sm border-0 p-4 p-md-5 h-100">
+                <!-- О себе -->
+                <div class="mb-5">
+                    <h4 class="fw-bold text-dark border-bottom pb-2 mb-3">О себе</h4>
+                    <p class="text-secondary lh-lg">
+                        Привет! На данный момент это поле выводит общую информацию. Здесь кандидат может подробно расписать свои карьерные цели, стек технологий и ключевые достижения.
+                    </p>
+                </div>
+
+                <!-- Профессиональные навыки -->
+                <div class="mb-5">
+                    <h4 class="fw-bold text-dark border-bottom pb-2 mb-3">Профессиональные навыки</h4>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="badge bg-light text-primary border border-primary-subtle px-3 py-2 rounded-pill fs-6 fw-normal">C#</span>
+                        <span class="badge bg-light text-primary border border-primary-subtle px-3 py-2 rounded-pill fs-6 fw-normal">ASP.NET Core</span>
+                        <span class="badge bg-light text-primary border border-primary-subtle px-3 py-2 rounded-pill fs-6 fw-normal">Entity Framework</span>
+                        <span class="badge bg-light text-primary border border-primary-subtle px-3 py-2 rounded-pill fs-6 fw-normal">Bootstrap 5</span>
+                    </div>
+                </div>
+
+                <!-- Опыт работы -->
+                <div>
+                    <h4 class="fw-bold text-dark border-bottom pb-2 mb-3">Опыт работы</h4>
+                    <div class="position-relative border-start border-2 border-light ps-3 py-1">
+                        <div class="mb-3">
+                            <span class="badge bg-secondary mb-2">2024 — Настоящее время</span>
+                            <h6 class="fw-bold mb-1">Разработчик (.NET / Web)</h6>
+                            <p class="text-muted small mb-2">Пет-проект / Портфолио</p>
+                            <p class="text-secondary small">Разработка веб-приложения для публикации резюме. Создание адаптивного UI, проектирование базы данных.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

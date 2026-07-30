@@ -1,0 +1,14 @@
+﻿@model PostViewModel
+
+<div>
+    @if (Model.PostId == null)
+    {
+        ViewData["Title"] = "Новая статья";
+        <h1>Новая статья</h1>
+    }
+    else
+    {
+        ViewData["Title"] = "Редактировать статью";
+        <h1>Редактировать статью</h1>
+    }
+</div>

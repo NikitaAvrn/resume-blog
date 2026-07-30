@@ -1,0 +1,18 @@
+@model ProfileViewModel
+
+@{
+    ViewData["Title"] = Resunet.Service.Localization.Languages["ru"].GetLabel("LabelMyPosts");
+}
+
+<div class="row g-4">
+    <div class="col-md-12">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body p-4">
+                <h5 class="card-title mb-4">@Resunet.Service.Localization.Languages["ru"].GetLabel("LabelMyPosts")
+                </h5>
+
+                <p><a class="btn btn-primary" href="/profile/post/0">Добавить</a></p>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net7.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>083c3d99-94c6-43b1-8029-29d23c4daaf8</UserSecretsId>
+  </PropertyGroup>
+
+  <PropertyGroup Condition=" '$(RunConfiguration)' == 'https' " />
+  <PropertyGroup Condition=" '$(RunConfiguration)' == 'http' " />
+  <ItemGroup>
+    <PackageReference Include="SixLabors.ImageSharp" Version="3.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="7.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="Views\Login\" />
+    <None Remove="Views\Profile\" />
+    <None Remove="Middleware\" />
+    <None Remove="ViewComponents\" />
+    <None Remove="Views\Shared\Components\" />
+    <None Remove="Views\Shared\Components\MainMenu\" />
+    <None Remove="Service\" />
+    <None Remove="Views\Resume\" />
+    <None Remove="Deps\" />
+    <None Remove="Localizations\" />
+    <None Remove="Data\" />
+    <None Remove="Views\ProfilePost\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Views\Login\" />
+    <Folder Include="Views\Profile\" />
+    <Folder Include="Middleware\" />
+    <Folder Include="ViewComponents\" />
+    <Folder Include="Views\Shared\Components\" />
+    <Folder Include="Views\Shared\Components\MainMenu\" />
+    <Folder Include="Service\" />
+    <Folder Include="Views\Resume\" />
+    <Folder Include="Deps\" />
+    <Folder Include="Localizations\" />
+    <Folder Include="Data\" />
+    <Folder Include="Views\ProfilePost\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ResunetUI\ResunetUI.csproj">
+      <GlobalPropertiesToRemove></GlobalPropertiesToRemove>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ResunetBl\ResunetBl.csproj">
+      <GlobalPropertiesToRemove></GlobalPropertiesToRemove>
+    </ProjectReference>
+  </ItemGroup>
+</Project>
